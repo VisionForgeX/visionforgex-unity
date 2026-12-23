@@ -42,7 +42,7 @@ namespace VfxAds.Tests
         public void ClearAdFree() => Calls.Add("clearAdFree");
         public bool HasPassOffer() => !AdFree;
         public bool ShowPassOffer() { Calls.Add("showPassOffer"); return true; }
-        public string NativeVersion() => "1.3.0";
+        public string NativeVersion() => "1.4.0";
         public void BannerCreate(int id, string placement, int position) => Calls.Add("banner+:" + id + ":" + placement + ":" + position);
         public void BannerSetVisible(int id, bool visible) => Calls.Add("banner" + (visible ? "Show" : "Hide") + ":" + id);
         public void BannerDestroy(int id) => Calls.Add("banner-:" + id);

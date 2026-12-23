@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0 (23 Dec 2026)
 On the native SDKs **1.4.0**. Adds **the ad-free pass**: when VisionForgeX switches it on for the game, players are
 offered a break from ads (watch a video, or buy "remove ads"), with the timing and words set on VisionForgeX; while a pass
 lasts the formats it removes are not shown (`VfxReason.Pass`), rewarded ads still are. New: `VisionForgeX.IsAdFree`,
