@@ -495,7 +495,7 @@ namespace VfxAds.Tests
         public void ThePluginIsBuiltOnTheReleasedNativeSdks()
         {
             Assert.AreEqual("1.4.0", VisionForgeX.AndroidSdkVersion);
-            Assert.AreEqual("1.4.0", VisionForgeX.IosSdkVersion);
+            Assert.AreEqual("1.4.1", VisionForgeX.IosSdkVersion);
             Assert.That(VisionForgeX.Version, Does.Match(@"^\d+\.\d+\.\d+$"));
         }
 

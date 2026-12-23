@@ -8,7 +8,7 @@ price floors, banner refresh, consent and experiments.
 - **Formats:** rewarded, interstitial, rewarded interstitial, app open, and banners (top or bottom, inside the safe area).
 - **Android:** runs on the VisionForgeX Android SDK 1.4.0 with Google's **GMA Next-Gen SDK** (Google's preferred
   Android SDK). You can choose Google Mobile Ads 25.x instead (`vfx-ads`); the game's code is the same.
-- **iOS:** runs on the VisionForgeX iOS SDK 1.4.0 (Google Mobile Ads 13).
+- **iOS:** runs on the VisionForgeX iOS SDK 1.4.1 (Google Mobile Ads 13).
 - **In the Editor**, Play mode shows placeholder ads and sends the game the same callbacks as a phone, in the same order.
 - **Callbacks always arrive on Unity's main thread.**
 
@@ -220,7 +220,7 @@ JitPack. Next-Gen needs **Target API Level 35**; the project check offers the fi
 
 **iOS:** build the Xcode project from Unity. The plugin then:
 
-- takes the VisionForgeX iOS SDK from GitHub: `pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.4.0'`
+- takes the VisionForgeX iOS SDK from GitHub: `pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.4.1'`
   goes into the Podfile, because it is not on CocoaPods' public list yet;
 - turns Swift on for its bridge;
 - adds `GADApplicationIdentifier`, Google's SKAdNetwork identifiers and, if you wrote one, the tracking question to
@@ -247,7 +247,7 @@ Still stuck: write to **support@visionforgex.com** with the debug panel's screen
 
 ```
 your game ──C#──▶ VisionForgeX (this plugin) ──┬─ Android: VfxUnityBridge.java ─▶ VisionForgeX Android SDK 1.4.0 ─▶ Google
-                                               ├─ iOS: VfxUnityBridge.mm/.swift ─▶ VisionForgeX iOS SDK 1.4.0 ─────▶ Google
+                                               ├─ iOS: VfxUnityBridge.mm/.swift ─▶ VisionForgeX iOS SDK 1.4.1 ─────▶ Google
                                                └─ Editor: the stand-in (placeholder ads)
                          ◀── callbacks, on Unity's main thread ──
 ```
