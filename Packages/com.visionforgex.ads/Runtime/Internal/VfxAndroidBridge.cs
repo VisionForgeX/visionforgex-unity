@@ -89,6 +89,12 @@ namespace VfxAds
         public bool OpenDebugPanel() => Get("openDebugPanel", false, Activity);
         public string SettingsSource() => Get("settingsSource", "none");
         public void Flush() => Call("flush");
+        public bool IsAdFree() => Get("isAdFree", false);
+        public long AdFreeUntil() => Get("adFreeUntil", 0L);
+        public void GrantAdFree(int hours) => Call("grantAdFree", hours);
+        public void ClearAdFree() => Call("clearAdFree");
+        public bool HasPassOffer() => Get("hasPassOffer", false);
+        public bool ShowPassOffer() => Get("showPassOffer", false, Activity);
         public string NativeVersion() => Get("nativeVersion", "");
         public void BannerCreate(int id, string placement, int position) => Call("bannerCreate", Activity, id, placement, position);
         public void BannerSetVisible(int id, bool visible) => Call("bannerSetVisible", id, visible);

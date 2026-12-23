@@ -6,9 +6,9 @@ on apps.visionforgex.com and can change without a game update: what each placeme
 price floors, banner refresh, consent and experiments.
 
 - **Formats:** rewarded, interstitial, rewarded interstitial, app open, and banners (top or bottom, inside the safe area).
-- **Android:** runs on the VisionForgeX Android SDK 1.3.0 with Google's **GMA Next-Gen SDK** (Google's preferred
+- **Android:** runs on the VisionForgeX Android SDK 1.4.0 with Google's **GMA Next-Gen SDK** (Google's preferred
   Android SDK). You can choose Google Mobile Ads 25.x instead (`vfx-ads`); the game's code is the same.
-- **iOS:** runs on the VisionForgeX iOS SDK 1.3.0 (Google Mobile Ads 13).
+- **iOS:** runs on the VisionForgeX iOS SDK 1.4.0 (Google Mobile Ads 13).
 - **In the Editor**, Play mode shows placeholder ads and sends the game the same callbacks as a phone, in the same order.
 - **Callbacks always arrive on Unity's main thread.**
 
@@ -34,10 +34,10 @@ You need:
 In Unity: **Window → Package Manager → the + button → Add package from git URL…**, paste this and press **Add**:
 
 ```
-https://github.com/VisionForgeX/visionforgex-unity.git?path=/Packages/com.visionforgex.ads#1.0.1
+https://github.com/VisionForgeX/visionforgex-unity.git?path=/Packages/com.visionforgex.ads#1.1.0
 ```
 
-The `#1.0.1` at the end is the version. The Package Manager also installs Unity's **External Dependency Manager**,
+The `#1.1.0` at the end is the version. The Package Manager also installs Unity's **External Dependency Manager**,
 which adds the VisionForgeX and Google SDKs to your Android and iOS builds.
 
 *No Package Manager?* Download `VisionForgeX-1.0.1.unitypackage` from this repository's
@@ -215,12 +215,12 @@ each impression counts twice.
 ## 7. Build
 
 **Android:** build as usual. The plugin writes Google's App ID into the manifest, and the External Dependency
-Manager adds `com.github.VisionForgeX.visionforgex-android-sdk:vfx-ads-nextgen:1.3.0` (or `vfx-ads:1.3.0`) from
+Manager adds `com.github.VisionForgeX.visionforgex-android-sdk:vfx-ads-nextgen:1.4.0` (or `vfx-ads:1.4.0`) from
 JitPack. Next-Gen needs **Target API Level 35**; the project check offers the fix.
 
 **iOS:** build the Xcode project from Unity. The plugin then:
 
-- takes the VisionForgeX iOS SDK from GitHub: `pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.3.0'`
+- takes the VisionForgeX iOS SDK from GitHub: `pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.4.0'`
   goes into the Podfile, because it is not on CocoaPods' public list yet;
 - turns Swift on for its bridge;
 - adds `GADApplicationIdentifier`, Google's SKAdNetwork identifiers and, if you wrote one, the tracking question to
@@ -246,8 +246,8 @@ Still stuck: write to **support@visionforgex.com** with the debug panel's screen
 ## How it works
 
 ```
-your game ──C#──▶ VisionForgeX (this plugin) ──┬─ Android: VfxUnityBridge.java ─▶ VisionForgeX Android SDK 1.3.0 ─▶ Google
-                                               ├─ iOS: VfxUnityBridge.mm/.swift ─▶ VisionForgeX iOS SDK 1.3.0 ─────▶ Google
+your game ──C#──▶ VisionForgeX (this plugin) ──┬─ Android: VfxUnityBridge.java ─▶ VisionForgeX Android SDK 1.4.0 ─▶ Google
+                                               ├─ iOS: VfxUnityBridge.mm/.swift ─▶ VisionForgeX iOS SDK 1.4.0 ─────▶ Google
                                                └─ Editor: the stand-in (placeholder ads)
                          ◀── callbacks, on Unity's main thread ──
 ```
@@ -264,6 +264,23 @@ game's calls to them and their answers back.
 | `…/Tests/Editor` | The tests of the C# layer |
 | `…/Samples~/Demo` | The demo scene |
 | `Assets/Editor`, `ci/` | How GitHub's CI checks and builds it (not part of the package) |
+
+## The ad-free pass (1.1.0)
+
+When VisionForgeX switches it on for the game, players are offered a break from ads: watch a short video, or buy
+"remove ads". The offer, its timing and words come from VisionForgeX. Buying needs the game's own billing (Unity IAP):
+
+```csharp
+VisionForgeX.OnPassPurchaseRequested += (productId, hours) =>
+{
+    // sell productId with Unity IAP; when the purchase succeeds:
+    VisionForgeX.GrantAdFree(hours);   // 0 = for good
+};
+VisionForgeX.OnPassChanged += (active, untilMs) => removeAdsButton.SetActive(!active);
+```
+
+`VisionForgeX.ShowPassOffer()` opens the offer from a "Remove ads" button of your own; `IsAdFree` and `ClearAdFree()`
+do what they say. Rewarded ads are never removed.
 
 ## For the people who maintain it
 

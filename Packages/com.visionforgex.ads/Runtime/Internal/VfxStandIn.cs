@@ -267,6 +267,27 @@ namespace VfxAds
         public bool OpenDebugPanel() => false;
         public string SettingsSource() => _answered ? (_demo ? "testing" : "editor") : "none";
         public void Flush() { }
+
+        // the ad-free pass in the Editor: granted and cleared as a phone would, so a game's purchase flow can be tried;
+        // no offer appears by itself (the platform's offer needs a phone)
+        long _adFreeUntil;
+        static long NowMs() => System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        public bool IsAdFree() => _adFreeUntil > NowMs();
+        public long AdFreeUntil() => IsAdFree() ? _adFreeUntil : 0;
+        public void GrantAdFree(int hours)
+        {
+            long from = System.Math.Max(NowMs(), _adFreeUntil);
+            _adFreeUntil = hours <= 0 || _adFreeUntil == long.MaxValue ? long.MaxValue : from + hours * 3600000L;
+            VisionForgeX.Receive("{\"k\":\"pass\",\"e\":\"changed\",\"active\":true,\"untilMs\":" + _adFreeUntil + "}");
+        }
+        public void ClearAdFree()
+        {
+            if (!IsAdFree()) return;
+            _adFreeUntil = 0;
+            VisionForgeX.Receive("{\"k\":\"pass\",\"e\":\"changed\",\"active\":false,\"untilMs\":0}");
+        }
+        public bool HasPassOffer() => false;
+        public bool ShowPassOffer() => false;
         public string NativeVersion() => "";
 
         public void BannerCreate(int id, string placement, int position)

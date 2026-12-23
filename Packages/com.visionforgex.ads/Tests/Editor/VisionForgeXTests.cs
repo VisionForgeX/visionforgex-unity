@@ -43,9 +43,40 @@ namespace VfxAds.Tests
         [Test]
         public void TheReasonsAreTheProtocolsExactly()
         {
-            CollectionAssert.AreEqual(new[] { "not_ready", "paused", "consent", "interval", "session", "hour", "day", "grace", "nth", "gap", "showing", "failed", "no_activity", "unknown_placement" },
+            CollectionAssert.AreEqual(new[] { "not_ready", "paused", "consent", "interval", "session", "hour", "day", "grace", "nth", "gap", "showing", "failed", "no_activity", "unknown_placement", "pass" },
                 VfxReason.All.ToArray());
             Assert.IsTrue(VfxReason.IsPacing("interval") && VfxReason.IsPacing("gap") && !VfxReason.IsPacing("not_ready") && !VfxReason.IsPacing("consent"));
+        }
+
+        [Test]
+        public void TheAdFreePassCallsTheBridgeAndItsNewsArrivesOnTheMainThread()
+        {
+            Assert.IsFalse(VisionForgeX.IsAdFree, "before Initialize: no pass, and the bridge is not asked");
+            Assert.IsFalse(VisionForgeX.ShowPassOffer());
+            VisionForgeX.Initialize("vfx_key", null, null);
+            _b.AdFree = true;
+            Assert.IsTrue(VisionForgeX.IsAdFree);
+            Assert.AreEqual(1800000000000L, VisionForgeX.AdFreeUntil);
+            Assert.IsFalse(VisionForgeX.HasPassOffer);
+            Assert.IsTrue(VisionForgeX.ShowPassOffer());
+            VisionForgeX.GrantAdFree(168);
+            VisionForgeX.GrantAdFree(-3);
+            VisionForgeX.ClearAdFree();
+            CollectionAssert.IsSubsetOf(new[] { "showPassOffer", "grantAdFree 168", "grantAdFree 0", "clearAdFree" }, _b.Calls);
+            string product = null; int hours = -1; bool? active = null; long until = -1;
+            VisionForgeX.OnPassPurchaseRequested += (p, h) => { product = p; hours = h; };
+            VisionForgeX.OnPassChanged += (a, u) => { active = a; until = u; };
+            OffMainThread(() =>
+            {
+                VisionForgeX.Receive("{\"k\":\"pass\",\"e\":\"purchase\",\"productId\":\"remove_ads_week\",\"hours\":168}");
+                VisionForgeX.Receive("{\"k\":\"pass\",\"e\":\"changed\",\"active\":true,\"untilMs\":9223372036854775807}");
+            });
+            Assert.IsNull(product, "not before the main thread runs it");
+            Pump();
+            Assert.AreEqual("remove_ads_week", product);
+            Assert.AreEqual(168, hours);
+            Assert.AreEqual(true, active);
+            Assert.AreEqual(long.MaxValue, until, "for good");
         }
 
         [Test]

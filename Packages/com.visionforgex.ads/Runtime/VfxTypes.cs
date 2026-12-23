@@ -84,11 +84,13 @@ namespace VfxAds
         public const string NoActivity = "no_activity";
         /// <summary>The platform has no placement of that name (or the name is not a placement name).</summary>
         public const string UnknownPlacement = "unknown_placement";
+        /// <summary>An ad-free pass lasts (native SDKs 1.4.0): this format is not shown; rewarded ads still are.</summary>
+        public const string Pass = "pass";
 
         /// <summary>Every reason, in the protocol's order.</summary>
         public static readonly IReadOnlyList<string> All = new[]
         {
-            NotReady, Paused, Consent, Interval, Session, Hour, Day, Grace, Nth, Gap, Showing, Failed, NoActivity, UnknownPlacement,
+            NotReady, Paused, Consent, Interval, Session, Hour, Day, Grace, Nth, Gap, Showing, Failed, NoActivity, UnknownPlacement, Pass,
         };
 
         /// <summary>The pacing reasons: the platform said "not now", which is normal.</summary>

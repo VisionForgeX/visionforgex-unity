@@ -17,6 +17,7 @@ import com.visionforgex.ads.VfxFormat;
 import com.visionforgex.ads.VfxFullScreen;
 import com.visionforgex.ads.VfxLogLevel;
 import com.visionforgex.ads.VfxOptions;
+import com.visionforgex.ads.VfxPassListener;
 import com.visionforgex.ads.VfxShowListener;
 import com.visionforgex.ads.VfxStatus;
 import com.visionforgex.ads.VisionForgeX;
@@ -92,6 +93,14 @@ public final class VfxUnityBridge {
                 put(m, "precision", precision);
                 put(m, "source", source);
                 send(m);
+            });
+            VisionForgeX.setPassListener(new VfxPassListener() {
+                @Override public void onPurchaseRequested(String productId, int hours) {
+                    JSONObject m = msg("pass"); put(m, "e", "purchase"); put(m, "productId", productId); put(m, "hours", hours); send(m);
+                }
+                @Override public void onPassChanged(boolean active, long untilMs) {
+                    JSONObject m = msg("pass"); put(m, "e", "changed"); put(m, "active", active); put(m, "untilMs", untilMs); send(m);
+                }
             });
             answered = false;
             VisionForgeX.initialize(activity, appKey == null ? "" : appKey, options, (VfxStatus st) -> {
@@ -217,6 +226,19 @@ public final class VfxUnityBridge {
     public static String settingsSource() { return VisionForgeX.settingsSource(); }
 
     public static void flush() { VisionForgeX.flush(); }
+
+    // ------------------------------------------------------------------ the ad-free pass (SDK 1.4.0)
+
+    public static boolean isAdFree() { return VisionForgeX.isAdFree(); }
+    public static long adFreeUntil() { return VisionForgeX.adFreeUntil(); }
+    public static void grantAdFree(int hours) { VisionForgeX.grantAdFree(hours); }
+    public static void clearAdFree() { VisionForgeX.clearAdFree(); }
+    public static boolean hasPassOffer() { return VisionForgeX.hasPassOffer(); }
+    public static boolean showPassOffer(final Activity activity) {
+        if (activity == null || !VisionForgeX.hasPassOffer()) return false;
+        onMain(() -> VisionForgeX.showPassOffer(activity));
+        return true;
+    }
 
     public static String nativeVersion() { return VisionForgeX.VERSION; }
 
