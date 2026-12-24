@@ -27,6 +27,8 @@ namespace VfxAds
         void Show(int id, string placement, string format);
         void PreloadAll();
         void SetKeyValue(string key, string value);
+        /// <summary>Rewarded ad verification: the player and the game's own data ("" for none, never null).</summary>
+        void SetRewardUser(string userId, string customData);
         bool IsPrivacyOptionsRequired();
         void ShowPrivacyOptions(int id);
         void SetMuted(bool muted);
@@ -67,6 +69,7 @@ namespace VfxAds
             VisionForgeX.Receive("{\"k\":\"show\",\"id\":" + id + ",\"e\":\"notShown\",\"r\":\"not_ready\"}");
         public void PreloadAll() { }
         public void SetKeyValue(string key, string value) { }
+        public void SetRewardUser(string userId, string customData) { }
         public bool IsPrivacyOptionsRequired() => false;
         public void ShowPrivacyOptions(int id) => VisionForgeX.Receive("{\"k\":\"consent\",\"id\":" + id + ",\"error\":\"no consent form on this platform\"}");
         public void SetMuted(bool muted) { }

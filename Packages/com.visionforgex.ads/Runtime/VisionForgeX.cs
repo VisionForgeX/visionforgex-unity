@@ -24,11 +24,11 @@ namespace VfxAds
     public static partial class VisionForgeX
     {
         /// <summary>This plugin's version.</summary>
-        public const string Version = "1.1.0";
+        public const string Version = "1.2.0";
 
         /// <summary>The native SDKs this version is built on.</summary>
-        public const string AndroidSdkVersion = "1.4.0";
-        public const string IosSdkVersion = "1.4.1";
+        public const string AndroidSdkVersion = "1.5.0";
+        public const string IosSdkVersion = "1.5.0";
 
         static readonly Regex PlacementName = new Regex("^[a-z0-9_]{1,40}$");
         static readonly Regex KeyName = new Regex("^[a-z0-9_]{1,20}$");
@@ -92,6 +92,7 @@ namespace VfxAds
             if (options.GoogleDemoAds && !VfxPlatform.IsDevelopmentBuild)
                 VfxLog.Warn("Google's demo ads are on in a release build. A real game's settings come from VisionForgeX: turn them off before you publish.");
             Bridge.Initialize(key, options.ToJson());
+            if (_rewardSet) Bridge.SetRewardUser(_rewardUser ?? "", _rewardData ?? "");
         }
 
         /// <summary>True once the SDK has settings that allow ads and consent allows requests.</summary>
@@ -130,6 +131,20 @@ namespace VfxAds
             }
             Bridge.SetKeyValue(key, value);
         }
+
+        /// <summary>
+        /// Rewarded ad verification: the game's own ID for the player (and, optionally, its own data, up to 256
+        /// characters), which Google sends back with every verified reward so the game's server knows whom to reward.
+        /// Used only when VisionForgeX has rewarded ad verification on for the game; call it at sign-in, and with null at
+        /// sign-out. Never an email address or anything personal: an ID of your own. Kept until Initialize when called before.
+        /// </summary>
+        public static void SetRewardUser(string userId, string customData = null)
+        {
+            _rewardUser = userId; _rewardData = customData; _rewardSet = true;
+            if (_started) Bridge.SetRewardUser(userId ?? "", customData ?? "");
+        }
+        static string _rewardUser, _rewardData;
+        static bool _rewardSet;
 
         // ------------------------------------------------------------------ consent, sound, tools
 
@@ -252,6 +267,7 @@ namespace VfxAds
                 _bridge = bridge;
                 _started = false;
                 _status = null;
+                _rewardUser = null; _rewardData = null; _rewardSet = false;
                 WaitingForReady.Clear();
                 Shows.Clear();
                 Consents.Clear();
