@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 (24 Dec 2026)
+On the native SDKs **1.7.0** (Android 1.7.0 from JitPack; iOS pod `VisionForgeX` 1.7.0, the plugin writes the Podfile line
+at `:tag => '1.7.0'` and the Android dependency at 1.7.0 itself). VisionForgeX can now ask Prebid bidders for rewarded, rewarded
+interstitial and app open ads too (a video win plays in Google's own full-screen ad). Nothing to change in the game's code;
+nothing changes until VisionForgeX switches Prebid on for the game.
+
 ## 1.3.0 (24 Dec 2026)
 On the native SDKs **1.6.0** (Android and iOS; the iOS Podfile line moves to `:tag => '1.6.0'`). Adds **lifetime value**:
 `VisionForgeX.SetTrafficSource(source, campaign)` tells VisionForgeX where an install came from (kept until `Initialize`
