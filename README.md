@@ -40,7 +40,7 @@ https://github.com/VisionForgeX/visionforgex-unity.git?path=/Packages/com.vision
 The `#1.1.0` at the end is the version. The Package Manager also installs Unity's **External Dependency Manager**,
 which adds the VisionForgeX and Google SDKs to your Android and iOS builds.
 
-*No Package Manager?* Download `VisionForgeX-1.0.1.unitypackage` from this repository's
+*No Package Manager?* Download `VisionForgeX-1.1.0.unitypackage` from this repository's
 [Releases](https://github.com/VisionForgeX/visionforgex-unity/releases), then **Assets → Import Package → Custom
 Package**. Install **External Dependency Manager** from the Package Manager's *Unity Registry* too.
 
@@ -309,7 +309,7 @@ Until those exist, the Unity jobs are skipped and the rest still runs.
 
 **A release:** change the version in `package.json`, in `VisionForgeX.Version`, in both `CHANGELOG.md` files and in
 this README's install address. CI checks they agree. Then on GitHub: **Releases → Draft a new release → Choose a tag**,
-type the version (`1.0.1`) → **Create new tag on publish** → **Publish release**. CI then attaches the
+type the version (`1.1.0`) → **Create new tag on publish** → **Publish release**. CI then attaches the
 `.unitypackage` to it.
 
 ---
