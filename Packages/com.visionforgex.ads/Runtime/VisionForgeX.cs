@@ -28,7 +28,7 @@ namespace VfxAds
 
         /// <summary>The native SDKs this version is built on.</summary>
         public const string AndroidSdkVersion = "1.7.0";
-        public const string IosSdkVersion = "1.7.0";
+        public const string IosSdkVersion = "1.7.1";
 
         static readonly Regex PlacementName = new Regex("^[a-z0-9_]{1,40}$");
         static readonly Regex KeyName = new Regex("^[a-z0-9_]{1,20}$");
