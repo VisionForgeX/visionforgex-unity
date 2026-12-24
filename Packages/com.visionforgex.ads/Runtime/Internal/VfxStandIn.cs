@@ -254,6 +254,11 @@ namespace VfxAds
 
         public IReadOnlyDictionary<string, string> KeyValues => _kv;
 
+        /// <summary>Rewarded ad verification: kept, so the editor's tests can read it; nothing is sent from the editor.</summary>
+        public void SetRewardUser(string userId, string customData) { RewardUser = userId; RewardData = customData; }
+        public string RewardUser { get; private set; } = "";
+        public string RewardData { get; private set; } = "";
+
         public bool IsPrivacyOptionsRequired() => false;
 
         public void ShowPrivacyOptions(int id)

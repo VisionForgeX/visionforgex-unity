@@ -492,10 +492,21 @@ namespace VfxAds.Tests
         }
 
         [Test]
+        public void SetRewardUserIsKeptUntilInitializeThenPassedOnNeverNull()
+        {
+            VisionForgeX.SetRewardUser("player-42", "level=7");
+            Assert.IsFalse(_b.Calls.Any(c => c.StartsWith("rewardUser:")), "nothing before Initialize");
+            VisionForgeX.Initialize("vfx_k");
+            Assert.Contains("rewardUser:player-42|level=7", _b.Calls);
+            VisionForgeX.SetRewardUser(null);
+            Assert.AreEqual("rewardUser:|", _b.Calls.Last(), "null becomes \"\" across the bridge");
+        }
+
+        [Test]
         public void ThePluginIsBuiltOnTheReleasedNativeSdks()
         {
-            Assert.AreEqual("1.4.0", VisionForgeX.AndroidSdkVersion);
-            Assert.AreEqual("1.4.1", VisionForgeX.IosSdkVersion);
+            Assert.AreEqual("1.5.0", VisionForgeX.AndroidSdkVersion);
+            Assert.AreEqual("1.5.0", VisionForgeX.IosSdkVersion);
             Assert.That(VisionForgeX.Version, Does.Match(@"^\d+\.\d+\.\d+$"));
         }
 

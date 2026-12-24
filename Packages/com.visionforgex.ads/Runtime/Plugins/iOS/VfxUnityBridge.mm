@@ -17,6 +17,7 @@
 + (void)show:(NSInteger)showId placement:(NSString * _Nonnull)placement format:(NSString * _Nonnull)format;
 + (void)preloadAll;
 + (void)setKeyValue:(NSString * _Nonnull)key value:(NSString * _Nullable)value;
++ (void)setRewardUser:(NSString * _Nonnull)userId customData:(NSString * _Nonnull)customData;
 + (BOOL)isPrivacyOptionsRequired;
 + (void)showPrivacyOptions:(NSInteger)requestId;
 + (void)setMuted:(BOOL)muted;
@@ -77,6 +78,10 @@ void VfxUnity_PreloadAll(void) { [VfxUnityBridgeSwift preloadAll]; }
 
 void VfxUnity_SetKeyValue(const char *key, const char *value, bool remove) {
     [VfxUnityBridgeSwift setKeyValue:VfxString(key) value:(remove ? nil : VfxString(value))];
+}
+
+void VfxUnity_SetRewardUser(const char *userId, const char *customData) {
+    [VfxUnityBridgeSwift setRewardUser:VfxString(userId) customData:VfxString(customData)];
 }
 
 bool VfxUnity_IsPrivacyOptionsRequired(void) { return [VfxUnityBridgeSwift isPrivacyOptionsRequired]; }

@@ -21,6 +21,7 @@ namespace VfxAds
         [DllImport("__Internal")] static extern void VfxUnity_Show(int id, string placement, string format);
         [DllImport("__Internal")] static extern void VfxUnity_PreloadAll();
         [DllImport("__Internal")] static extern void VfxUnity_SetKeyValue(string key, string value, [MarshalAs(UnmanagedType.I1)] bool remove);
+        [DllImport("__Internal")] static extern void VfxUnity_SetRewardUser(string userId, string customData);
         [DllImport("__Internal")] [return: MarshalAs(UnmanagedType.I1)] static extern bool VfxUnity_IsPrivacyOptionsRequired();
         [DllImport("__Internal")] static extern void VfxUnity_ShowPrivacyOptions(int id);
         [DllImport("__Internal")] static extern void VfxUnity_SetMuted([MarshalAs(UnmanagedType.I1)] bool muted);
@@ -57,6 +58,7 @@ namespace VfxAds
         public void Show(int id, string placement, string format) => VfxUnity_Show(id, placement, format);
         public void PreloadAll() => VfxUnity_PreloadAll();
         public void SetKeyValue(string key, string value) => VfxUnity_SetKeyValue(key, value ?? "", value == null);
+        public void SetRewardUser(string userId, string customData) => VfxUnity_SetRewardUser(userId ?? "", customData ?? "");
         public bool IsPrivacyOptionsRequired() => VfxUnity_IsPrivacyOptionsRequired();
         public void ShowPrivacyOptions(int id) => VfxUnity_ShowPrivacyOptions(id);
         public void SetMuted(bool muted) => VfxUnity_SetMuted(muted);
