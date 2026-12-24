@@ -83,6 +83,7 @@ namespace VfxAds
         public void PreloadAll() => Call("preloadAll");
         public void SetKeyValue(string key, string value) => Call("setKeyValue", key, value ?? "", value == null);   // JNI takes no null string
         public void SetRewardUser(string userId, string customData) => Call("setRewardUser", userId ?? "", customData ?? "");
+        public void SetTrafficSource(string source, string campaign) => Call("setTrafficSource", source ?? "", campaign ?? "");
         public bool IsPrivacyOptionsRequired() => Get("isPrivacyOptionsRequired", false);
         public void ShowPrivacyOptions(int id) => Call("showPrivacyOptions", Activity, id);
         public void SetMuted(bool muted) => Call("setMuted", muted);

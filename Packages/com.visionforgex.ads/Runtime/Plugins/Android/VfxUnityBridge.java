@@ -195,6 +195,11 @@ public final class VfxUnityBridge {
     /** {@code remove}: the key is taken off (Unity cannot pass a null string through JNI). */
     public static void setKeyValue(final String key, final String value, final boolean remove) { onMain(() -> VisionForgeX.setKeyValue(key, remove ? null : value)); }
 
+    /** Lifetime value: "" from C# means none (JNI takes no null string). */
+    public static void setTrafficSource(final String source, final String campaign) {
+        onMain(() -> VisionForgeX.setTrafficSource(source == null || source.isEmpty() ? null : source, campaign == null || campaign.isEmpty() ? null : campaign));
+    }
+
     /** Rewarded ad verification: "" from C# means none (JNI takes no null string). */
     public static void setRewardUser(final String userId, final String customData) {
         onMain(() -> VisionForgeX.setRewardUser(userId == null || userId.isEmpty() ? null : userId, customData == null || customData.isEmpty() ? null : customData));

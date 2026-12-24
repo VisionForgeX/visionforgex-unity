@@ -18,6 +18,7 @@
 + (void)preloadAll;
 + (void)setKeyValue:(NSString * _Nonnull)key value:(NSString * _Nullable)value;
 + (void)setRewardUser:(NSString * _Nonnull)userId customData:(NSString * _Nonnull)customData;
++ (void)setTrafficSource:(NSString * _Nonnull)source campaign:(NSString * _Nonnull)campaign;
 + (BOOL)isPrivacyOptionsRequired;
 + (void)showPrivacyOptions:(NSInteger)requestId;
 + (void)setMuted:(BOOL)muted;
@@ -82,6 +83,10 @@ void VfxUnity_SetKeyValue(const char *key, const char *value, bool remove) {
 
 void VfxUnity_SetRewardUser(const char *userId, const char *customData) {
     [VfxUnityBridgeSwift setRewardUser:VfxString(userId) customData:VfxString(customData)];
+}
+
+void VfxUnity_SetTrafficSource(const char *source, const char *campaign) {
+    [VfxUnityBridgeSwift setTrafficSource:VfxString(source) campaign:VfxString(campaign)];
 }
 
 bool VfxUnity_IsPrivacyOptionsRequired(void) { return [VfxUnityBridgeSwift isPrivacyOptionsRequired]; }

@@ -29,6 +29,8 @@ namespace VfxAds
         void SetKeyValue(string key, string value);
         /// <summary>Rewarded ad verification: the player and the game's own data ("" for none, never null).</summary>
         void SetRewardUser(string userId, string customData);
+        /// <summary>Lifetime value: the install's traffic source and campaign ("" for none, never null).</summary>
+        void SetTrafficSource(string source, string campaign);
         bool IsPrivacyOptionsRequired();
         void ShowPrivacyOptions(int id);
         void SetMuted(bool muted);
@@ -70,6 +72,7 @@ namespace VfxAds
         public void PreloadAll() { }
         public void SetKeyValue(string key, string value) { }
         public void SetRewardUser(string userId, string customData) { }
+        public void SetTrafficSource(string source, string campaign) { }
         public bool IsPrivacyOptionsRequired() => false;
         public void ShowPrivacyOptions(int id) => VisionForgeX.Receive("{\"k\":\"consent\",\"id\":" + id + ",\"error\":\"no consent form on this platform\"}");
         public void SetMuted(bool muted) { }

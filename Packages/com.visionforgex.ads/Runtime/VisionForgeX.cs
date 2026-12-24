@@ -24,11 +24,11 @@ namespace VfxAds
     public static partial class VisionForgeX
     {
         /// <summary>This plugin's version.</summary>
-        public const string Version = "1.2.0";
+        public const string Version = "1.3.0";
 
         /// <summary>The native SDKs this version is built on.</summary>
-        public const string AndroidSdkVersion = "1.5.0";
-        public const string IosSdkVersion = "1.5.0";
+        public const string AndroidSdkVersion = "1.6.0";
+        public const string IosSdkVersion = "1.6.0";
 
         static readonly Regex PlacementName = new Regex("^[a-z0-9_]{1,40}$");
         static readonly Regex KeyName = new Regex("^[a-z0-9_]{1,20}$");
@@ -93,6 +93,7 @@ namespace VfxAds
                 VfxLog.Warn("Google's demo ads are on in a release build. A real game's settings come from VisionForgeX: turn them off before you publish.");
             Bridge.Initialize(key, options.ToJson());
             if (_rewardSet) Bridge.SetRewardUser(_rewardUser ?? "", _rewardData ?? "");
+            if (_sourceSet) Bridge.SetTrafficSource(_source ?? "", _campaign ?? "");
         }
 
         /// <summary>True once the SDK has settings that allow ads and consent allows requests.</summary>
@@ -144,6 +145,20 @@ namespace VfxAds
             if (_started) Bridge.SetRewardUser(userId ?? "", customData ?? "");
         }
         static string _rewardUser, _rewardData;
+
+        /// <summary>
+        /// Lifetime value: where this install came from, when the game knows it (e.g. "meta" and the campaign's name,
+        /// from its AppsFlyer or Adjust attribution). Kept on the device; sent only when VisionForgeX has lifetime value on
+        /// for the game. On Android, without it, Google Play's install referrer is used when the game has Google's Install
+        /// Referrer library. Null removes it. Kept until Initialize when called before.
+        /// </summary>
+        public static void SetTrafficSource(string source, string campaign = null)
+        {
+            _source = source; _campaign = campaign; _sourceSet = true;
+            if (_started) Bridge.SetTrafficSource(source ?? "", campaign ?? "");
+        }
+        static string _source, _campaign;
+        static bool _sourceSet;
         static bool _rewardSet;
 
         // ------------------------------------------------------------------ consent, sound, tools
@@ -268,6 +283,7 @@ namespace VfxAds
                 _started = false;
                 _status = null;
                 _rewardUser = null; _rewardData = null; _rewardSet = false;
+                _source = null; _campaign = null; _sourceSet = false;
                 WaitingForReady.Clear();
                 Shows.Clear();
                 Consents.Clear();

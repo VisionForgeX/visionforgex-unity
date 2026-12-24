@@ -131,6 +131,12 @@ public final class VfxUnityBridgeSwift: NSObject {
     @objc(setKeyValue:value:)
     public static func setKeyValue(_ key: String, value: String?) { VisionForgeX.setKeyValue(key, value) }
 
+    /// Lifetime value: "" from C# means none.
+    @objc(setTrafficSource:campaign:)
+    public static func setTrafficSource(_ source: String, campaign: String) {
+        VisionForgeX.setTrafficSource(source.isEmpty ? nil : source, campaign.isEmpty ? nil : campaign)
+    }
+
     /// Rewarded ad verification: "" from C# means none.
     @objc(setRewardUser:customData:)
     public static func setRewardUser(_ userId: String, customData: String) {

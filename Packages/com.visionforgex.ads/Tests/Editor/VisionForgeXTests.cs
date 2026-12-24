@@ -503,10 +503,21 @@ namespace VfxAds.Tests
         }
 
         [Test]
+        public void SetTrafficSourceIsKeptUntilInitializeThenPassedOnNeverNull()
+        {
+            VisionForgeX.SetTrafficSource("meta", "summer_sale");
+            Assert.IsFalse(_b.Calls.Any(c => c.StartsWith("source:")), "nothing before Initialize");
+            VisionForgeX.Initialize("vfx_k");
+            Assert.Contains("source:meta|summer_sale", _b.Calls);
+            VisionForgeX.SetTrafficSource(null);
+            Assert.AreEqual("source:|", _b.Calls.Last(), "null becomes \"\" across the bridge");
+        }
+
+        [Test]
         public void ThePluginIsBuiltOnTheReleasedNativeSdks()
         {
-            Assert.AreEqual("1.5.0", VisionForgeX.AndroidSdkVersion);
-            Assert.AreEqual("1.5.0", VisionForgeX.IosSdkVersion);
+            Assert.AreEqual("1.6.0", VisionForgeX.AndroidSdkVersion);
+            Assert.AreEqual("1.6.0", VisionForgeX.IosSdkVersion);
             Assert.That(VisionForgeX.Version, Does.Match(@"^\d+\.\d+\.\d+$"));
         }
 

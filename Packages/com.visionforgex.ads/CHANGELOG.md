@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 (unreleased)
+On the native SDKs **1.6.0** (Android and iOS; the iOS Podfile line moves to `:tag => '1.6.0'`). Adds **lifetime value**:
+`VisionForgeX.SetTrafficSource(source, campaign)` tells VisionForgeX where an install came from (kept until `Initialize`
+when called before it); the native SDKs send the game's install time too. Nothing changes until VisionForgeX switches
+lifetime value on for the game. The bridge gains `setTrafficSource` / `VfxUnity_SetTrafficSource`.
+
 ## 1.2.0 (24 Dec 2026)
 On the native SDKs **1.5.0** (Android and iOS; the iOS Podfile line moves to `:tag => '1.5.0'`). Adds **rewarded ad
 verification**: `VisionForgeX.SetRewardUser(userId, customData)` names the player for Google's server-side verification
