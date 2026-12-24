@@ -190,7 +190,9 @@ jobs:
   ios-xcode:
     name: iOS compile (Xcode, with the pods)
     needs: ios-project
-    runs-on: macos-15
+    # GitHub's Intel Macs (same macOS 15 and Xcode): on 24 Dec 2026 the Apple-silicon queue refused this job six times
+    # ("not acquired by Runner of type hosted"). The build targets iOS, so the Mac's own architecture does not matter.
+    runs-on: macos-15-intel
     timeout-minutes: 120
     steps:
       - uses: actions/download-artifact@v4
