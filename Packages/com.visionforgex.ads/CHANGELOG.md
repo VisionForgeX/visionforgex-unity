@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 (unreleased)
+## 1.3.0 (24 Dec 2026)
 On the native SDKs **1.6.0** (Android and iOS; the iOS Podfile line moves to `:tag => '1.6.0'`). Adds **lifetime value**:
 `VisionForgeX.SetTrafficSource(source, campaign)` tells VisionForgeX where an install came from (kept until `Initialize`
 when called before it); the native SDKs send the game's install time too. Nothing changes until VisionForgeX switches
