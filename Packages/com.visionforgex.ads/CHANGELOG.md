@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.0 (unreleased)
+## 1.2.0 (24 Dec 2026)
 On the native SDKs **1.5.0** (Android and iOS; the iOS Podfile line moves to `:tag => '1.5.0'`). Adds **rewarded ad
 verification**: `VisionForgeX.SetRewardUser(userId, customData)` names the player for Google's server-side verification
 (kept until `Initialize` when called before it); VisionForgeX passes each verified reward on to the game's server, signed.
