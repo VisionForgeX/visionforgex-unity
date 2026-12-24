@@ -32,6 +32,7 @@ namespace VfxAds.Tests
         public void ShowPrivacyOptions(int id) => Calls.Add("privacy:" + id);
         public void SetMuted(bool muted) => Calls.Add("muted:" + muted);
         public void SetRewardUser(string userId, string customData) => Calls.Add("rewardUser:" + userId + "|" + customData);
+        public void SetTrafficSource(string source, string campaign) => Calls.Add("source:" + source + "|" + campaign);
         public void OpenAdInspector() => Calls.Add("inspector");
         public bool OpenDebugPanel() { Calls.Add("debugPanel"); return true; }
         public string SettingsSource() => "platform";

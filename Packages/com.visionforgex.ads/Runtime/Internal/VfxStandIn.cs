@@ -258,6 +258,10 @@ namespace VfxAds
         public void SetRewardUser(string userId, string customData) { RewardUser = userId; RewardData = customData; }
         public string RewardUser { get; private set; } = "";
         public string RewardData { get; private set; } = "";
+        /// <summary>Lifetime value: kept, so the editor's tests can read it; nothing is sent from the editor.</summary>
+        public void SetTrafficSource(string source, string campaign) { Source = source; Campaign = campaign; }
+        public string Source { get; private set; } = "";
+        public string Campaign { get; private set; } = "";
 
         public bool IsPrivacyOptionsRequired() => false;
 
