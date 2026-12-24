@@ -80,6 +80,7 @@ public final class VfxUnityBridgeSwift: NSObject {
             if e.format == .banner && e.type == "fill" { for b in banners.values where b.placement == e.placement { b.markLoaded() } }
             send(["k": "event", "type": e.type, "placement": e.placement, "format": e.format.wire, "time": e.time, "details": d])
         }
+        VisionForgeX.passListener = PassRelay.shared
         VisionForgeX.revenueListener = { r in
             send(["k": "revenue", "placement": r.placement, "format": r.format.wire, "valueMicros": r.valueMicros,
                   "currency": r.currency, "precision": r.precision, "source": r.source ?? NSNull()])
@@ -149,6 +150,20 @@ public final class VfxUnityBridgeSwift: NSObject {
 
     @objc(settingsSource)
     public static func settingsSource() -> String { VisionForgeX.settingsSource() }
+
+    // the ad-free pass (SDK 1.4.0)
+    @objc(isAdFree)
+    public static func isAdFree() -> Bool { VisionForgeX.isAdFree }
+    @objc(adFreeUntil)
+    public static func adFreeUntil() -> Int64 { VisionForgeX.adFreeUntil }
+    @objc(grantAdFree:)
+    public static func grantAdFree(_ hours: Int) { VisionForgeX.grantAdFree(hours: hours) }
+    @objc(clearAdFree)
+    public static func clearAdFree() { VisionForgeX.clearAdFree() }
+    @objc(hasPassOffer)
+    public static func hasPassOffer() -> Bool { VisionForgeX.hasPassOffer }
+    @objc(showPassOffer)
+    public static func showPassOffer() -> Bool { guard let vc = top() else { return false }; return VisionForgeX.showPassOffer(from: vc) }
 
     @objc(flush)
     public static func flush() { VisionForgeX.flush() }
@@ -245,3 +260,11 @@ final class VfxUnityStrip: UIView {
         onLayout?()
     }
 }
+
+/// The ad-free pass's news, passed on to C# as "pass" messages.
+private final class PassRelay: VfxPassListener {
+    static let shared = PassRelay()
+    func onPurchaseRequested(productId: String, hours: Int) { VfxUnityBridgeSwift.send(["k": "pass", "e": "purchase", "productId": productId, "hours": hours]) }
+    func onPassChanged(active: Bool, untilMs: Int64) { VfxUnityBridgeSwift.send(["k": "pass", "e": "changed", "active": active, "untilMs": untilMs]) }
+}
+

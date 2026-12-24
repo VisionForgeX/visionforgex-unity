@@ -24,11 +24,11 @@ namespace VfxAds
     public static partial class VisionForgeX
     {
         /// <summary>This plugin's version.</summary>
-        public const string Version = "1.0.1";
+        public const string Version = "1.1.0";
 
         /// <summary>The native SDKs this version is built on.</summary>
-        public const string AndroidSdkVersion = "1.3.0";
-        public const string IosSdkVersion = "1.3.0";
+        public const string AndroidSdkVersion = "1.4.0";
+        public const string IosSdkVersion = "1.4.1";
 
         static readonly Regex PlacementName = new Regex("^[a-z0-9_]{1,40}$");
         static readonly Regex KeyName = new Regex("^[a-z0-9_]{1,20}$");
@@ -166,6 +166,38 @@ namespace VfxAds
         /// <summary>Sends the events waiting now (they are sent by themselves too).</summary>
         public static void Flush() { if (_started) Bridge.Flush(); }
 
+        // ------------------------------------------------------------------ the ad-free pass (native SDKs 1.4.0)
+
+        /// <summary>True while the player has an ad-free pass: the formats VisionForgeX chose stop (rewarded never).</summary>
+        public static bool IsAdFree => _started && Bridge.IsAdFree();
+
+        /// <summary>When the pass ends (ms since 1970): long.MaxValue for good, 0 when there is none.</summary>
+        public static long AdFreeUntil => _started ? Bridge.AdFreeUntil() : 0;
+
+        /// <summary>
+        /// Starts the pass, or makes it longer: call it when the game's purchase of the pass succeeded (the product
+        /// <see cref="OnPassPurchaseRequested"/> named), with its hours; 0 = for good.
+        /// </summary>
+        public static void GrantAdFree(int hours) { if (_started) Bridge.GrantAdFree(Math.Max(0, hours)); else VfxLog.Warn("GrantAdFree: initialize first."); }
+
+        /// <summary>Ends the pass now (a refunded purchase, for example).</summary>
+        public static void ClearAdFree() { if (_started) Bridge.ClearAdFree(); }
+
+        /// <summary>True when VisionForgeX offers a pass in this game now and the player has none.</summary>
+        public static bool HasPassOffer => _started && Bridge.HasPassOffer();
+
+        /// <summary>Shows the offer now, from the game's own "Remove ads" button. False when there is nothing to offer.</summary>
+        public static bool ShowPassOffer() => _started && Bridge.ShowPassOffer();
+
+        /// <summary>
+        /// The player chose to buy the pass: sell the product (its ID, and the hours it gives) with the game's own
+        /// billing (Unity IAP), then call <see cref="GrantAdFree"/>. On Unity's main thread.
+        /// </summary>
+        public static event Action<string, int> OnPassPurchaseRequested;
+
+        /// <summary>The pass started, grew or ended (active, until in ms since 1970). On Unity's main thread.</summary>
+        public static event Action<bool, long> OnPassChanged;
+
         /// <summary>The native SDK's version inside this build ("" in the Editor).</summary>
         public static string NativeVersion => Bridge.NativeVersion();
 
@@ -231,6 +263,8 @@ namespace VfxAds
                 OnEvent = null;
                 OnRevenue = null;
                 OnFullScreenChanged = null;
+                OnPassPurchaseRequested = null;
+                OnPassChanged = null;
             }
             VfxMainThread.ResetForTests();
             VfxMainThread.Capture();
@@ -324,6 +358,22 @@ namespace VfxAds
                     var r = new VfxRevenue(VfxJson.S(m, "placement"), VfxFormats.FromWire(VfxJson.S(m, "format")), VfxJson.L(m, "valueMicros"),
                         VfxJson.S(m, "currency"), VfxJson.S(m, "precision"), VfxJson.SOrNull(m, "source"));
                     VfxMainThread.Post(() => Dispatch(r));
+                    break;
+                }
+                case "pass":
+                {
+                    if (VfxJson.S(m, "e") == "purchase")
+                    {
+                        var product = VfxJson.S(m, "productId");
+                        int hours = (int)VfxJson.L(m, "hours");
+                        VfxMainThread.Post(() => Safe(() => OnPassPurchaseRequested?.Invoke(product, hours)));
+                    }
+                    else if (VfxJson.S(m, "e") == "changed")
+                    {
+                        bool active = VfxJson.B(m, "active");
+                        long until = VfxJson.L(m, "untilMs");
+                        VfxMainThread.Post(() => Safe(() => OnPassChanged?.Invoke(active, until)));
+                    }
                     break;
                 }
                 case "consent":

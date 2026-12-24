@@ -27,6 +27,12 @@ namespace VfxAds
         [DllImport("__Internal")] static extern void VfxUnity_OpenAdInspector();
         [DllImport("__Internal")] static extern string VfxUnity_SettingsSource();
         [DllImport("__Internal")] static extern void VfxUnity_Flush();
+        [DllImport("__Internal")] [return: MarshalAs(UnmanagedType.I1)] static extern bool VfxUnity_IsAdFree();
+        [DllImport("__Internal")] static extern long VfxUnity_AdFreeUntil();
+        [DllImport("__Internal")] static extern void VfxUnity_GrantAdFree(int hours);
+        [DllImport("__Internal")] static extern void VfxUnity_ClearAdFree();
+        [DllImport("__Internal")] [return: MarshalAs(UnmanagedType.I1)] static extern bool VfxUnity_HasPassOffer();
+        [DllImport("__Internal")] [return: MarshalAs(UnmanagedType.I1)] static extern bool VfxUnity_ShowPassOffer();
         [DllImport("__Internal")] static extern string VfxUnity_NativeVersion();
         [DllImport("__Internal")] static extern void VfxUnity_BannerCreate(int id, string placement, int position);
         [DllImport("__Internal")] static extern void VfxUnity_BannerSetVisible(int id, [MarshalAs(UnmanagedType.I1)] bool visible);
@@ -58,6 +64,12 @@ namespace VfxAds
         public bool OpenDebugPanel() => false;   // the iOS SDK has no panel of its own: the plugin's opens
         public string SettingsSource() => VfxUnity_SettingsSource() ?? "none";
         public void Flush() => VfxUnity_Flush();
+        public bool IsAdFree() => VfxUnity_IsAdFree();
+        public long AdFreeUntil() => VfxUnity_AdFreeUntil();
+        public void GrantAdFree(int hours) => VfxUnity_GrantAdFree(hours);
+        public void ClearAdFree() => VfxUnity_ClearAdFree();
+        public bool HasPassOffer() => VfxUnity_HasPassOffer();
+        public bool ShowPassOffer() => VfxUnity_ShowPassOffer();
         public string NativeVersion() => VfxUnity_NativeVersion() ?? "";
         public void BannerCreate(int id, string placement, int position) => VfxUnity_BannerCreate(id, placement, position);
         public void BannerSetVisible(int id, bool visible) => VfxUnity_BannerSetVisible(id, visible);

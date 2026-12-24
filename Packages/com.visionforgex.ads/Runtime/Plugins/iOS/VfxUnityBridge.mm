@@ -23,6 +23,12 @@
 + (void)openAdInspector;
 + (NSString * _Nonnull)settingsSource;
 + (void)flush;
++ (BOOL)isAdFree;
++ (long long)adFreeUntil;
++ (void)grantAdFree:(NSInteger)hours;
++ (void)clearAdFree;
++ (BOOL)hasPassOffer;
++ (BOOL)showPassOffer;
 + (NSString * _Nonnull)nativeVersion;
 + (void)bannerCreate:(NSInteger)bannerId placement:(NSString * _Nonnull)placement position:(NSInteger)position;
 + (void)bannerSetVisible:(NSInteger)bannerId visible:(BOOL)visible;
@@ -84,6 +90,14 @@ void VfxUnity_OpenAdInspector(void) { [VfxUnityBridgeSwift openAdInspector]; }
 char *VfxUnity_SettingsSource(void) { return VfxCopy([VfxUnityBridgeSwift settingsSource]); }
 
 void VfxUnity_Flush(void) { [VfxUnityBridgeSwift flush]; }
+
+// the ad-free pass (SDK 1.4.0)
+bool VfxUnity_IsAdFree(void) { return [VfxUnityBridgeSwift isAdFree]; }
+long long VfxUnity_AdFreeUntil(void) { return [VfxUnityBridgeSwift adFreeUntil]; }
+void VfxUnity_GrantAdFree(int hours) { [VfxUnityBridgeSwift grantAdFree:hours]; }
+void VfxUnity_ClearAdFree(void) { [VfxUnityBridgeSwift clearAdFree]; }
+bool VfxUnity_HasPassOffer(void) { return [VfxUnityBridgeSwift hasPassOffer]; }
+bool VfxUnity_ShowPassOffer(void) { return [VfxUnityBridgeSwift showPassOffer]; }
 
 char *VfxUnity_NativeVersion(void) { return VfxCopy([VfxUnityBridgeSwift nativeVersion]); }
 

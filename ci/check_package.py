@@ -60,8 +60,10 @@ cs_calls = set(re.findall(r'(?:Call|Get)\("(\w+)"', android_cs))
 need(cs_calls <= java_methods, "every Java method C# calls exists (%s)" % ", ".join(sorted(cs_calls - java_methods) or ["all there"]))
 
 # the message keys are the same on all sides
-for kind in ["init", "show", "event", "revenue", "consent", "banner"]:
+for kind in ["init", "show", "event", "revenue", "consent", "banner", "pass"]:
     need('"' + kind + '"' in java and '"' + kind + '"' in swift, "message kind \"%s\" is sent by both bridges" % kind)
+for event in ["purchase", "changed"]:
+    need('"' + event + '"' in java and '"' + event + '"' in swift and '"' + event + '"' in cs, "pass message \"%s\" on every side" % event)
 for event in ["shown", "clicked", "reward", "dismissed", "notShown"]:
     need('"' + event + '"' in java and '"' + event + '"' in swift and '"' + event + '"' in cs, "show event \"%s\" on every side" % event)
 

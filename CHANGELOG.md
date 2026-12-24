@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 (23 Dec 2026)
+On the native SDKs **1.4.0** (iOS **1.4.1**). Adds **the ad-free pass**: when VisionForgeX switches it on for the game, players are
+offered a break from ads (watch a video, or buy "remove ads"), with the timing and words set on VisionForgeX; while a pass
+lasts the formats it removes are not shown (`VfxReason.Pass`), rewarded ads still are. New: `VisionForgeX.IsAdFree`,
+`AdFreeUntil`, `GrantAdFree(hours)` (after the game's purchase succeeds; 0 = for good), `ClearAdFree()`, `HasPassOffer`,
+`ShowPassOffer()`, and the events `OnPassPurchaseRequested(productId, hours)` and `OnPassChanged(active, untilMs)`. The
+bridge's `pass` message and six functions are added on every side (Java, Objective-C, Swift, C#). In the Editor the
+stand-in grants and clears a pass as a phone would, so a purchase flow can be tried; no offer appears by itself there.
+
 ## 1.0.1 (19 Nov 2026)
 
 On the native SDKs **1.3.0** (Android `vfx-ads-nextgen` / `vfx-ads` 1.3.0 from JitPack; iOS `VisionForgeX` 1.3.0, the Podfile

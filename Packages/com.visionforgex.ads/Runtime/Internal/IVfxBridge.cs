@@ -12,6 +12,8 @@ namespace VfxAds
     ///   {"k":"revenue","placement":str,"format":str,"valueMicros":long,"currency":str,"precision":str,"source":str|null}
     ///   {"k":"consent","id":int,"error":str|null}
     ///   {"k":"banner","id":int,"h":int}   (the banner's height in screen pixels, 0 when hidden or empty)
+    ///   {"k":"pass","e":"purchase","productId":str,"hours":int}   (the ad-free pass: the user chose to buy)
+    ///   {"k":"pass","e":"changed","active":bool,"untilMs":long}   (the pass started, grew or ended)
     /// </summary>
     internal interface IVfxBridge
     {
@@ -35,6 +37,14 @@ namespace VfxAds
 
         string SettingsSource();
         void Flush();
+
+        // the ad-free pass (native SDKs 1.4.0)
+        bool IsAdFree();
+        long AdFreeUntil();
+        void GrantAdFree(int hours);
+        void ClearAdFree();
+        bool HasPassOffer();
+        bool ShowPassOffer();
 
         /// <summary>The native SDK's version ("" when not known).</summary>
         string NativeVersion();
@@ -64,6 +74,12 @@ namespace VfxAds
         public bool OpenDebugPanel() => false;
         public string SettingsSource() => "none";
         public void Flush() { }
+        public bool IsAdFree() => false;
+        public long AdFreeUntil() => 0;
+        public void GrantAdFree(int hours) { }
+        public void ClearAdFree() { }
+        public bool HasPassOffer() => false;
+        public bool ShowPassOffer() => false;
         public string NativeVersion() => "";
         public void BannerCreate(int id, string placement, int position) { }
         public void BannerSetVisible(int id, bool visible) { }
